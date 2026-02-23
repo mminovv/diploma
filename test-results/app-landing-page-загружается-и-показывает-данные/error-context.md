@@ -1,0 +1,159 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]:
+          - img [ref=e7]
+          - generic [ref=e9]: Ticket Router
+        - generic [ref=e10]:
+          - link "Демо" [ref=e11] [cursor=pointer]:
+            - /url: /demo
+          - link "Войти" [ref=e12] [cursor=pointer]:
+            - /url: /login
+    - main [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e18]: Система активна
+          - heading "Маршрутизация заявок с автоназначением" [level=1] [ref=e19]
+          - paragraph [ref=e20]: Клиенты создают обращения — система сразу определяет исполнителя по категории. Без очередей, без ручного распределения.
+          - generic [ref=e21]:
+            - link "Открыть систему" [ref=e22] [cursor=pointer]:
+              - /url: /login
+              - text: Открыть систему
+              - img [ref=e23]
+            - link "Данные для входа" [ref=e25] [cursor=pointer]:
+              - /url: /demo
+          - generic [ref=e26]:
+            - generic [ref=e27]: "Роли: клиент / исполнитель / админ"
+            - generic [ref=e28]: Автоназначение по категории
+            - generic [ref=e29]: Управление заявками
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - generic [ref=e32]:
+              - paragraph [ref=e33]: Категории заявок
+              - paragraph [ref=e34]: 5 категорий в системе
+            - generic [ref=e35]: Реальные данные
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - generic [ref=e39]:
+                - img [ref=e41]
+                - generic [ref=e43]: IT-оборудование
+              - generic [ref=e44]: Алексей Смирнов
+            - generic [ref=e45]:
+              - generic [ref=e46]:
+                - img [ref=e48]
+                - generic [ref=e50]: Программное обеспечение
+              - generic [ref=e51]: Дмитрий Волков
+            - generic [ref=e52]:
+              - generic [ref=e53]:
+                - img [ref=e55]
+                - generic [ref=e57]: Прочее
+              - generic [ref=e58]: Без исполнителя
+            - generic [ref=e59]:
+              - generic [ref=e60]:
+                - img [ref=e62]
+                - generic [ref=e64]: Сеть и интернет
+              - generic [ref=e65]: Алексей Смирнов
+            - generic [ref=e66]:
+              - generic [ref=e67]:
+                - img [ref=e69]
+                - generic [ref=e71]: Хозяйственные вопросы
+              - generic [ref=e72]: Наталья Фёдорова
+      - generic [ref=e73]:
+        - generic [ref=e74]:
+          - paragraph [ref=e75]: "10"
+          - paragraph [ref=e76]: Заявок в системе
+        - generic [ref=e77]:
+          - paragraph [ref=e78]: "5"
+          - paragraph [ref=e79]: Категорий
+        - generic [ref=e80]:
+          - paragraph [ref=e81]: "7"
+          - paragraph [ref=e82]: Пользователей
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - paragraph [ref=e85]: Как работает
+          - heading "Три шага — от заявки до решения" [level=2] [ref=e86]
+        - generic [ref=e87]:
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - img [ref=e91]
+              - generic [ref=e93]: "01"
+            - heading "Клиент создаёт заявку" [level=3] [ref=e94]
+            - paragraph [ref=e95]: Выбирает категорию и описывает проблему. Система немедленно определяет ответственного.
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - img [ref=e99]
+              - generic [ref=e101]: "02"
+            - heading "Автоматическое назначение" [level=3] [ref=e102]
+            - paragraph [ref=e103]: Заявка мгновенно назначается исполнителю по умолчанию для выбранной категории.
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - img [ref=e107]
+              - generic [ref=e109]: "03"
+            - heading "Исполнитель закрывает" [level=3] [ref=e110]
+            - paragraph [ref=e111]: Исполнитель видит назначенные заявки, выполняет и меняет статус. Админ контролирует весь процесс.
+      - generic [ref=e112]:
+        - generic [ref=e113]:
+          - paragraph [ref=e114]: Роли пользователей
+          - heading "Каждый видит своё" [level=2] [ref=e115]
+        - generic [ref=e116]:
+          - generic [ref=e117]:
+            - generic [ref=e119]: Клиент
+            - paragraph [ref=e121]: Создаёт заявки, видит статус своих обращений и историю.
+            - list [ref=e122]:
+              - listitem [ref=e123]:
+                - img [ref=e124]
+                - text: Создание заявок
+              - listitem [ref=e126]:
+                - img [ref=e127]
+                - text: Выбор категории
+              - listitem [ref=e129]:
+                - img [ref=e130]
+                - text: Отслеживание статуса
+          - generic [ref=e132]:
+            - generic [ref=e134]: Исполнитель
+            - paragraph [ref=e136]: Получает назначенные заявки и закрывает их по завершении работы.
+            - list [ref=e137]:
+              - listitem [ref=e138]:
+                - img [ref=e139]
+                - text: Список назначенных заявок
+              - listitem [ref=e141]:
+                - img [ref=e142]
+                - text: Смена статуса
+              - listitem [ref=e144]:
+                - img [ref=e145]
+                - text: Просмотр деталей
+          - generic [ref=e147]:
+            - generic [ref=e149]: Администратор
+            - paragraph [ref=e151]: Управляет категориями, пользователями и видит все заявки системы.
+            - list [ref=e152]:
+              - listitem [ref=e153]:
+                - img [ref=e154]
+                - text: Все заявки системы
+              - listitem [ref=e156]:
+                - img [ref=e157]
+                - text: Управление категориями
+              - listitem [ref=e159]:
+                - img [ref=e160]
+                - text: Управление пользователями
+      - generic [ref=e162]:
+        - heading "Готовы начать?" [level=2] [ref=e163]
+        - paragraph [ref=e164]: Войдите в систему или просмотрите данные демо-аккаунтов
+        - generic [ref=e165]:
+          - link "Войти в систему" [ref=e166] [cursor=pointer]:
+            - /url: /login
+          - link "Данные для входа" [ref=e167] [cursor=pointer]:
+            - /url: /demo
+    - contentinfo [ref=e168]:
+      - generic [ref=e169]:
+        - generic [ref=e170]:
+          - img [ref=e172]
+          - generic [ref=e174]: Ticket Router
+        - paragraph [ref=e175]: Дипломный проект
+  - button "Open Next.js Dev Tools" [ref=e181] [cursor=pointer]:
+    - img [ref=e182]
+  - alert [ref=e185]
+```

@@ -1,0 +1,152 @@
+[  126260ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/tickets/10f0dda5-9c8e-4f91-9001-9db91f2731a8:0
+[  162221ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=A5olZXpEPQWfUhKdoHq1W' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  163226ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=A5olZXpEPQWfUhKdoHq1W' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  164229ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=A5olZXpEPQWfUhKdoHq1W' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  166372ms] [ERROR] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at getSessionFromCookie (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?14:229:224)
+    at getCurrentUser (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?15:236:21)
+    at DashboardPage (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?16:407:18)
+    at resolveErrorDev (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1894:106)
+    at getOutlinedModel (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1447:28)
+    at parseModelString (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1561:50)
+    at Array.<anonymous> (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2486:55)
+    at JSON.parse (<anonymous>)
+    at initializeModelChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1064:30)
+    at resolveModelChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:969:43)
+    at processFullStringRow (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2441:126)
+    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2361:9)
+    at processBinaryChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2470:221)
+    at progress (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2640:13) @ http://localhost:3000/_next/static/chunks/9f485_next_dist_8a6deb57._.js:3127
+[  195428ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/tickets/10f0dda5-9c8e-4f91-9001-9db91f2731a8:0
+[  238864ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=xywFHO3dpYrfRcyWIe6ZD' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  239867ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=xywFHO3dpYrfRcyWIe6ZD' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  240872ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=xywFHO3dpYrfRcyWIe6ZD' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  241874ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=xywFHO3dpYrfRcyWIe6ZD' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  243902ms] [ERROR] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at getSessionFromCookie (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?14:229:224)
+    at getCurrentUser (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?15:236:21)
+    at DashboardPage (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?16:407:18)
+    at resolveErrorDev (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1894:106)
+    at getOutlinedModel (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1447:28)
+    at parseModelString (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1561:50)
+    at Array.<anonymous> (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2486:55)
+    at JSON.parse (<anonymous>)
+    at initializeModelChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1064:30)
+    at resolveModelChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:969:43)
+    at processFullStringRow (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2441:126)
+    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2361:9)
+    at processBinaryChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2470:221)
+    at progress (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2640:13) @ http://localhost:3000/_next/static/chunks/9f485_next_dist_8a6deb57._.js:3127
+[  282832ms] [ERROR] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at getSessionFromCookie (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?18:231:224)
+    at getCurrentUser (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?19:239:21)
+    at DashboardPage (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?20:410:18)
+    at resolveErrorDev (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1894:106)
+    at getOutlinedModel (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1447:28)
+    at parseModelString (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1561:50)
+    at Array.<anonymous> (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2486:55)
+    at JSON.parse (<anonymous>)
+    at initializeModelChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1064:30)
+    at resolveModelChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:969:43)
+    at processFullStringRow (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2441:126)
+    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2361:9)
+    at processBinaryChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2470:221)
+    at progress (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2640:13) @ http://localhost:3000/_next/static/chunks/9f485_next_dist_8a6deb57._.js:3127
+[  288185ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=DeCv2e6G7ViCNmHicze-q' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  289189ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=DeCv2e6G7ViCNmHicze-q' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  290192ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=DeCv2e6G7ViCNmHicze-q' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  291194ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=DeCv2e6G7ViCNmHicze-q' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  292197ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=DeCv2e6G7ViCNmHicze-q' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  297978ms] [ERROR] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at getSessionFromCookie (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?14:231:224)
+    at getCurrentUser (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?15:239:21)
+    at DashboardPage (about://React/Server/file:///Users/azizminov/projects/diploma/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__4130e8d6._.js?16:410:18)
+    at resolveErrorDev (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1894:106)
+    at getOutlinedModel (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1447:28)
+    at parseModelString (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1561:50)
+    at Array.<anonymous> (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2486:55)
+    at JSON.parse (<anonymous>)
+    at initializeModelChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:1064:30)
+    at resolveModelChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:969:43)
+    at processFullStringRow (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2441:126)
+    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2361:9)
+    at processBinaryChunk (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2470:221)
+    at progress (http://localhost:3000/_next/static/chunks/9f485_next_dist_compiled_react-server-dom-turbopack_80972cf4._.js:2640:13) @ http://localhost:3000/_next/static/chunks/9f485_next_dist_8a6deb57._.js:3127
+[  314090ms] [ERROR] ./projects/diploma/src/app/dashboard/page.tsx:6:14
+Ecmascript file had an error
+  4 | import { getCategoriesWithDefaults, getTicketsForUser, getUsersByRole } from "@/lib/data";
+  5 |
+> 6 | export const dynamic = "force-dynamic";
+    |              ^^^^^^^
+  7 |
+  8 | export default async function DashboardPage() {
+  9 |   const user = await getCurrentUser();
+
+Route segment config "dynamic" is not compatible with `nextConfig.cacheComponents`. Please remove it. @ http://localhost:3000/_next/static/chunks/9f485_next_dist_8a6deb57._.js:3127
+[  318204ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=ttKqmEqhU46xzApA5SWS7' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  319206ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=ttKqmEqhU46xzApA5SWS7' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  320216ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=ttKqmEqhU46xzApA5SWS7' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  321220ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=ttKqmEqhU46xzApA5SWS7' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  325467ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/dashboard:0
+[  326001ms] Error: ./projects/diploma/src/app/dashboard/page.tsx:6:14
+Ecmascript file had an error
+  4 | import { getCategoriesWithDefaults, getTicketsForUser, getUsersByRole } from "@/lib/data";
+  5 |
+> 6 | export const dynamic = "force-dynamic";
+    |              ^^^^^^^
+  7 |
+  8 | export default async function DashboardPage() {
+  9 |   const user = await getCurrentUser();
+
+Route segment config "dynamic" is not compatible with `nextConfig.cacheComponents`. Please remove it.
+
+
+    at <unknown> (Error: ./projects/diploma/src/app/dashboard/page.tsx:6:14)
+    at Object.getCompilationErrors (file:///Users/azizminov/projects/diploma/node_modules/next/dist/server/dev/hot-reloader-turbopack.js:1008:59)
+    at DevBundlerService.getCompilationError (file:///Users/azizminov/projects/diploma/node_modules/next/dist/server/lib/dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file:///Users/azizminov/projects/diploma/node_modules/next/dist/server/dev/next-dev-server.js:706:42)
+    at DevServer.findPageComponents (file:///Users/azizminov/projects/diploma/node_modules/next/dist/server/dev/next-dev-server.js:676:43)
+    at async DevServer.renderErrorToResponseImpl (file:///Users/azizminov/projects/diploma/node_modules/next/dist/server/base-server.js:1733:26)
+[  325988ms] [ERROR] ./projects/diploma/src/app/dashboard/page.tsx:6:14
+Ecmascript file had an error
+  4 | import { getCategoriesWithDefaults, getTicketsForUser, getUsersByRole } from "@/lib/data";
+  5 |
+> 6 | export const dynamic = "force-dynamic";
+    |              ^^^^^^^
+  7 |
+  8 | export default async function DashboardPage() {
+  9 |   const user = await getCurrentUser();
+
+Route segment config "dynamic" is not compatible with `nextConfig.cacheComponents`. Please remove it. @ http://localhost:3000/_next/static/chunks/9f485_next_dist_ebb47adc._.js:1920
+[  326119ms] [ERROR] ./projects/diploma/src/app/dashboard/page.tsx:6:14
+Ecmascript file had an error
+  4 | import { getCategoriesWithDefaults, getTicketsForUser, getUsersByRole } from "@/lib/data";
+  5 |
+> 6 | export const dynamic = "force-dynamic";
+    |              ^^^^^^^
+  7 |
+  8 | export default async function DashboardPage() {
+  9 |   const user = await getCurrentUser();
+
+Route segment config "dynamic" is not compatible with `nextConfig.cacheComponents`. Please remove it. @ http://localhost:3000/_next/static/chunks/9f485_next_dist_ebb47adc._.js:1920
+[  330661ms] [ERROR] ./projects/diploma/src/app/dashboard/page.tsx:6:14
+Ecmascript file had an error
+  4 | import { getCategoriesWithDefaults, getTicketsForUser, getUsersByRole } from "@/lib/data";
+  5 |
+> 6 | export const dynamic = "force-dynamic";
+    |              ^^^^^^^
+  7 |
+  8 | export default async function DashboardPage() {
+  9 |   const user = await getCurrentUser();
+
+Route segment config "dynamic" is not compatible with `nextConfig.cacheComponents`. Please remove it. @ http://localhost:3000/_next/static/chunks/9f485_next_dist_ebb47adc._.js:1920
+[  349989ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Connection closed before receiving a handshake response @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_e99a5057._.js:2266
+[  351008ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_e99a5057._.js:2266
+[  352011ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_e99a5057._.js:2266
+[  353014ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_e99a5057._.js:2266
+[  354019ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_e99a5057._.js:2266
+[  390444ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=NgcrYnTZ11p7XVoK6UhUC' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  391449ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=NgcrYnTZ11p7XVoK6UhUC' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  392452ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=NgcrYnTZ11p7XVoK6UhUC' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  393456ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=NgcrYnTZ11p7XVoK6UhUC' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878
+[  394460ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=NgcrYnTZ11p7XVoK6UhUC' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/9f485_next_dist_client_c37221be._.js:10878

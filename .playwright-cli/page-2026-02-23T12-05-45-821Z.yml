@@ -1,0 +1,68 @@
+- generic [ref=e1]:
+  - generic [ref=e23]:
+    - banner [ref=e24]:
+      - generic [ref=e25]:
+        - paragraph [ref=e26]: Привет, Иван Клиент
+        - heading "Заявки" [level=1] [ref=e27]
+        - paragraph [ref=e28]: "Роль: client"
+      - generic [ref=e29]:
+        - button "Все" [ref=e30]
+        - button "Новые" [ref=e31]
+        - button "Выполнены" [ref=e32]
+        - button "Выйти" [ref=e33]
+    - generic [ref=e34]:
+      - heading "Создать заявку" [level=2] [ref=e35]
+      - generic [ref=e36]:
+        - generic [ref=e37]:
+          - text: Заголовок
+          - textbox "Заголовок" [ref=e38]
+        - generic [ref=e39]:
+          - text: Описание
+          - textbox "Описание" [ref=e40]
+        - generic [ref=e41]:
+          - text: Категория
+          - combobox "Категория" [ref=e42]:
+            - option "-- выберите --" [selected]
+            - option "Программное обеспечение"
+            - option "Техника"
+            - option "Хозяйственный инвентарь"
+        - button "Создать" [active] [ref=e43]
+    - generic [ref=e44]:
+      - heading "Список заявок" [level=2] [ref=e45]
+      - generic [ref=e46]:
+        - article [ref=e69]:
+          - generic [ref=e70]:
+            - generic [ref=e71]:
+              - paragraph [ref=e72]: Техника
+              - heading "Тест тикет" [level=3] [ref=e73]
+            - generic [ref=e74]: Новая
+          - paragraph [ref=e75]: Проверка автоприсвоения
+          - generic [ref=e76]:
+            - generic [ref=e77]: "Клиент: Иван Клиент"
+            - generic [ref=e78]: "Исполнитель: Елена Исполнитель"
+            - generic [ref=e79]: "Дата: 22.08.58117"
+        - article [ref=e47]:
+          - generic [ref=e48]:
+            - generic [ref=e49]:
+              - paragraph [ref=e50]: Программное обеспечение
+              - heading "ываыва" [level=3] [ref=e51]
+            - generic [ref=e52]: Новая
+          - paragraph [ref=e53]: ываыва
+          - generic [ref=e54]:
+            - generic [ref=e55]: "Клиент: Иван Клиент"
+            - generic [ref=e56]: "Исполнитель: Елена Исполнитель"
+            - generic [ref=e57]: "Дата: 19.08.58117"
+        - article [ref=e58]:
+          - generic [ref=e59]:
+            - generic [ref=e60]:
+              - paragraph [ref=e61]: Техника
+              - heading "ываыва" [level=3] [ref=e62]
+            - generic [ref=e63]: Новая
+          - paragraph [ref=e64]: ываыва
+          - generic [ref=e65]:
+            - generic [ref=e66]: "Клиент: Иван Клиент"
+            - generic [ref=e67]: "Исполнитель: Елена Исполнитель"
+            - generic [ref=e68]: "Дата: 18.08.58117"
+  - button "Open Next.js Dev Tools" [ref=e17] [cursor=pointer]:
+    - img [ref=e18]
+  - alert [ref=e21]: Ticket Router

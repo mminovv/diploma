@@ -1,0 +1,15 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - heading "Вход" [level=1] [ref=e4]
+    - paragraph [ref=e5]: "Войдите по логину и паролю. Роли: client, executor, admin."
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - text: Логин
+        - textbox "Логин" [ref=e8]
+      - generic [ref=e9]:
+        - text: Пароль
+        - textbox "Пароль" [ref=e10]
+      - button "Войти" [ref=e11]
+  - button "Open Next.js Dev Tools" [ref=e17] [cursor=pointer]:
+    - img [ref=e18]
+  - alert [ref=e21]: Вход | Ticket Router

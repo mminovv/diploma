@@ -1,0 +1,63 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - paragraph [ref=e6]: Привет, Елена Исполнитель
+        - heading "Заявки" [level=1] [ref=e7]
+        - paragraph [ref=e8]: "Роль: executor"
+      - generic [ref=e9]:
+        - button "Все" [ref=e10]
+        - button "Новые" [ref=e11]
+        - button "Выполнены" [ref=e12]
+        - button "Выйти" [ref=e13]
+    - generic [ref=e14]:
+      - heading "Список заявок" [level=2] [ref=e15]
+      - generic [ref=e16]:
+        - article [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]:
+              - paragraph [ref=e20]: Техника
+              - heading "Тест тикет" [level=3] [ref=e21]
+            - generic [ref=e22]: Выполнена
+          - paragraph [ref=e23]: Проверка автоприсвоения
+          - generic [ref=e24]:
+            - generic [ref=e25]: "Клиент: Иван Клиент"
+            - generic [ref=e26]: "Исполнитель: Елена Исполнитель"
+            - generic [ref=e27]: "Дата: 22.08.58117"
+          - button "Вернуть в новые" [ref=e29]
+        - article [ref=e30]:
+          - generic [ref=e31]:
+            - generic [ref=e32]:
+              - paragraph [ref=e33]: Программное обеспечение
+              - heading "ываыва" [level=3] [ref=e34]
+            - generic [ref=e35]: Новая
+          - paragraph [ref=e36]: ываыва
+          - generic [ref=e37]:
+            - generic [ref=e38]: "Клиент: Иван Клиент"
+            - generic [ref=e39]: "Исполнитель: Елена Исполнитель"
+            - generic [ref=e40]: "Дата: 19.08.58117"
+          - button "Отметить выполненной" [ref=e42]
+        - article [ref=e43]:
+          - generic [ref=e44]:
+            - generic [ref=e45]:
+              - paragraph [ref=e46]: Техника
+              - heading "ываыва" [level=3] [ref=e47]
+            - generic [ref=e48]: Новая
+          - paragraph [ref=e49]: ываыва
+          - generic [ref=e50]:
+            - generic [ref=e51]: "Клиент: Иван Клиент"
+            - generic [ref=e52]: "Исполнитель: Елена Исполнитель"
+            - generic [ref=e53]: "Дата: 18.08.58117"
+          - button "Отметить выполненной" [ref=e55]
+  - generic [ref=e60] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e61]:
+      - img [ref=e62]
+    - generic [ref=e65]:
+      - button "Open issues overlay" [ref=e66]:
+        - generic [ref=e67]:
+          - generic [ref=e68]: "0"
+          - generic [ref=e69]: "1"
+        - generic [ref=e70]: Issue
+      - button "Collapse issues badge" [ref=e71]:
+        - img [ref=e72]
+  - alert [ref=e74]
