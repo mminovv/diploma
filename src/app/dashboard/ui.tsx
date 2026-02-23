@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useEffect } from "react";
 import type { TicketRow } from "@/lib/data";
 import type { Role } from "@/lib/auth";
 import { useRouter } from "next/navigation";
@@ -91,12 +91,27 @@ function AlertIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+function MenuIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </svg>
+  );
+}
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function formatDate(ts: number | Date | null | undefined): string {
-  if (!ts) return "—";
-  const date = ts instanceof Date ? ts : new Date(ts > 1e10 ? ts : ts * 1000);
-  return date.toLocaleDateString("ru-RU", { day: "2-digit", month: "short", year: "numeric" });
+function formatDate(ts: number | Date | string | null | undefined): string {
+  if (!ts && ts !== 0) return "—";
+  let date: Date;
+  if (ts instanceof Date) {
+    date = ts;
+  } else if (typeof ts === "string") {
+    date = new Date(ts);
+  } else {
+    date = new Date(ts > 1e10 ? ts : ts * 1000);
+  }
+  return isNaN(date.getTime()) ? "—" : date.toLocaleDateString("ru-RU", { day: "2-digit", month: "short", year: "numeric" });
 }
 
 function getInitials(name: string): string {
@@ -199,14 +214,14 @@ function StatsCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</p>
-          <p className="mt-1.5 text-3xl font-bold tracking-tight text-slate-900">{value}</p>
+          <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:mt-1.5 sm:text-3xl">{value}</p>
           {sub && <p className="mt-1 text-xs text-slate-400">{sub}</p>}
         </div>
-        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 sm:h-10 sm:w-10">
           {icon}
         </div>
       </div>
@@ -228,10 +243,10 @@ function Modal({
   children: React.ReactNode;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" onClick={onClose} />
-      <div className="relative w-full max-w-lg rounded-2xl border border-gray-200 bg-white shadow-2xl">
-        <div className="flex items-start justify-between border-b border-gray-100 px-6 py-5">
+      <div className="relative w-full max-h-[90vh] overflow-y-auto rounded-t-2xl border border-gray-200 bg-white shadow-2xl sm:max-w-lg sm:rounded-2xl">
+        <div className="flex items-start justify-between border-b border-gray-100 px-4 py-4 sm:px-6 sm:py-5">
           <div>
             <h2 className="text-base font-semibold text-slate-900">{title}</h2>
             {subtitle && <p className="mt-0.5 text-sm text-slate-400">{subtitle}</p>}
@@ -243,7 +258,7 @@ function Modal({
             <XIcon />
           </button>
         </div>
-        <div className="px-6 py-5">{children}</div>
+        <div className="px-4 py-4 sm:px-6 sm:py-5">{children}</div>
       </div>
     </div>
   );
@@ -304,7 +319,7 @@ function CreateTicketModal({
             ))}
           </select>
         </Field>
-        <div className="flex gap-2 pt-1">
+        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row">
           <button
             type="button"
             onClick={onClose}
@@ -322,6 +337,63 @@ function CreateTicketModal({
         </div>
       </form>
     </Modal>
+  );
+}
+
+// ─── Ticket Card (mobile view) ────────────────────────────────────────────────
+
+function TicketCard({
+  ticket: t,
+  user,
+  updating,
+  onToggle,
+}: {
+  ticket: TicketRow;
+  user: DashboardProps["user"];
+  updating: string | null;
+  onToggle: (id: string, status: "new" | "done") => void;
+}) {
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-slate-900 truncate">{t.title}</p>
+          <p className="mt-0.5 text-xs text-slate-400 line-clamp-2">{t.description}</p>
+        </div>
+        <StatusBadge status={t.status} />
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
+        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
+          {t.category.name}
+        </span>
+        {user.role !== "client" && (
+          <span className="flex items-center gap-1">
+            <Avatar name={t.client.fullName} />
+            <span>{t.client.fullName}</span>
+          </span>
+        )}
+        {t.executor?.fullName && (
+          <span className="flex items-center gap-1">
+            <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-[10px] font-semibold text-blue-700">
+              {getInitials(t.executor.fullName)}
+            </div>
+            <span>{t.executor.fullName}</span>
+          </span>
+        )}
+        <span>{formatDate(t.createdAt)}</span>
+      </div>
+      {user.role !== "client" && (
+        <div className="mt-3 border-t border-gray-100 pt-3">
+          <button
+            onClick={() => onToggle(t.id, t.status)}
+            disabled={updating === t.id}
+            className="w-full rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-wait disabled:opacity-40"
+          >
+            {updating === t.id ? "..." : t.status === "new" ? "Закрыть заявку" : "Открыть заявку"}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -362,9 +434,9 @@ function TicketsPanel({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Stats */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <StatsCard
           label="Всего заявок"
           value={total}
@@ -391,7 +463,7 @@ function TicketsPanel({
       {/* Table */}
       <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
         {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-3.5">
+        <div className="flex flex-col gap-3 border-b border-gray-100 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
               {user.role === "client" ? "Мои заявки" : user.role === "executor" ? "Назначенные заявки" : "Все заявки"}
@@ -405,7 +477,7 @@ function TicketsPanel({
                 <button
                   key={key}
                   onClick={() => setFilter(key)}
-                  className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 ${
                     filter === key ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
                   }`}
                 >
@@ -425,88 +497,104 @@ function TicketsPanel({
           </div>
         </div>
 
-        {/* Table body */}
-        <div className="overflow-x-auto">
-          {filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-14">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
-                <TicketIcon className="h-5 w-5 text-slate-400" />
-              </div>
-              <p className="mt-3 text-sm font-medium text-slate-600">Заявок нет</p>
-              <p className="mt-1 text-xs text-slate-400">
-                {user.role === "client" ? "Нажмите «Создать» чтобы добавить заявку" : "Здесь будут отображаться заявки"}
-              </p>
+        {/* Content */}
+        {filtered.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-14">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+              <TicketIcon className="h-5 w-5 text-slate-400" />
             </div>
-          ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-gray-100 bg-slate-50/50">
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Заявка</th>
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Категория</th>
-                  {user.role !== "client" && (
-                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Клиент</th>
-                  )}
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Исполнитель</th>
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Статус</th>
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Дата</th>
-                  {user.role !== "client" && (
-                    <th className="px-5 py-3" />
-                  )}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {filtered.map((t) => (
-                  <tr key={t.id} className="group transition-colors hover:bg-slate-50/50">
-                    <td className="px-5 py-3.5">
-                      <p className="font-medium text-slate-900">{t.title}</p>
-                      <p className="mt-0.5 max-w-[200px] truncate text-xs text-slate-400">{t.description}</p>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
-                        {t.category.name}
-                      </span>
-                    </td>
+            <p className="mt-3 text-sm font-medium text-slate-600">Заявок нет</p>
+            <p className="mt-1 text-xs text-slate-400">
+              {user.role === "client" ? "Нажмите «Создать» чтобы добавить заявку" : "Здесь будут отображаться заявки"}
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Mobile card view */}
+            <div className="space-y-3 p-3 sm:hidden">
+              {filtered.map((t) => (
+                <TicketCard
+                  key={t.id}
+                  ticket={t}
+                  user={user}
+                  updating={updating}
+                  onToggle={toggleStatus}
+                />
+              ))}
+            </div>
+
+            {/* Desktop table view */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100 bg-slate-50/50">
+                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Заявка</th>
+                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Категория</th>
                     {user.role !== "client" && (
-                      <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-2">
-                          <Avatar name={t.client.fullName} />
-                          <span className="text-slate-700">{t.client.fullName}</span>
-                        </div>
-                      </td>
+                      <th className="hidden lg:table-cell px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Клиент</th>
                     )}
-                    <td className="px-5 py-3.5">
-                      {t.executor?.fullName ? (
-                        <div className="flex items-center gap-2">
-                          <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
-                            {getInitials(t.executor.fullName)}
-                          </div>
-                          <span className="text-slate-700">{t.executor.fullName}</span>
-                        </div>
-                      ) : (
-                        <span className="text-slate-400">—</span>
-                      )}
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <StatusBadge status={t.status} />
-                    </td>
-                    <td className="px-5 py-3.5 text-xs text-slate-400">{formatDate(t.createdAt)}</td>
+                    <th className="hidden md:table-cell px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Исполнитель</th>
+                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Статус</th>
+                    <th className="hidden lg:table-cell px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Дата</th>
                     {user.role !== "client" && (
-                      <td className="px-5 py-3.5">
-                        <button
-                          onClick={() => toggleStatus(t.id, t.status)}
-                          disabled={updating === t.id}
-                          className="rounded-lg border border-gray-200 px-2.5 py-1 text-xs font-medium text-slate-600 opacity-0 transition-all group-hover:opacity-100 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-40"
-                        >
-                          {updating === t.id ? "..." : t.status === "new" ? "Закрыть" : "Открыть"}
-                        </button>
-                      </td>
+                      <th className="px-5 py-3" />
                     )}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {filtered.map((t) => (
+                    <tr key={t.id} className="group transition-colors hover:bg-slate-50/50">
+                      <td className="px-5 py-3.5">
+                        <p className="font-medium text-slate-900">{t.title}</p>
+                        <p className="mt-0.5 max-w-[200px] truncate text-xs text-slate-400">{t.description}</p>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                          {t.category.name}
+                        </span>
+                      </td>
+                      {user.role !== "client" && (
+                        <td className="hidden lg:table-cell px-5 py-3.5">
+                          <div className="flex items-center gap-2">
+                            <Avatar name={t.client.fullName} />
+                            <span className="text-slate-700">{t.client.fullName}</span>
+                          </div>
+                        </td>
+                      )}
+                      <td className="hidden md:table-cell px-5 py-3.5">
+                        {t.executor?.fullName ? (
+                          <div className="flex items-center gap-2">
+                            <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
+                              {getInitials(t.executor.fullName)}
+                            </div>
+                            <span className="text-slate-700">{t.executor.fullName}</span>
+                          </div>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <StatusBadge status={t.status} />
+                      </td>
+                      <td className="hidden lg:table-cell px-5 py-3.5 text-xs text-slate-400">{formatDate(t.createdAt)}</td>
+                      {user.role !== "client" && (
+                        <td className="px-5 py-3.5">
+                          <button
+                            onClick={() => toggleStatus(t.id, t.status)}
+                            disabled={updating === t.id}
+                            className="rounded-lg border border-gray-200 px-2.5 py-1 text-xs font-medium text-slate-600 opacity-0 transition-all group-hover:opacity-100 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-40"
+                          >
+                            {updating === t.id ? "..." : t.status === "new" ? "Закрыть" : "Открыть"}
+                          </button>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
       </div>
 
       {showCreate && (
@@ -566,68 +654,98 @@ function CategoriesPanel({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
       {/* List */}
       <div className="lg:col-span-2 rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div className="border-b border-gray-100 px-5 py-4">
+        <div className="border-b border-gray-100 px-4 py-3 sm:px-5 sm:py-4">
           <h2 className="text-sm font-semibold text-slate-900">Категории заявок</h2>
           <p className="mt-0.5 text-xs text-slate-400">{categories.length} категорий</p>
         </div>
-        <div className="overflow-x-auto">
-          {categories.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-14">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
-                <FolderIcon className="h-5 w-5 text-slate-400" />
-              </div>
-              <p className="mt-3 text-sm font-medium text-slate-600">Нет категорий</p>
-              <p className="mt-1 text-xs text-slate-400">Добавьте первую категорию</p>
+
+        {categories.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-14">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+              <FolderIcon className="h-5 w-5 text-slate-400" />
             </div>
-          ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-gray-100 bg-slate-50/50">
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Название</th>
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Исполнитель по умолчанию</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {categories.map((c) => (
-                  <tr key={c.id} className="transition-colors hover:bg-slate-50/50">
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100">
-                          <FolderIcon className="h-3.5 w-3.5 text-slate-500" />
+            <p className="mt-3 text-sm font-medium text-slate-600">Нет категорий</p>
+            <p className="mt-1 text-xs text-slate-400">Добавьте первую категорию</p>
+          </div>
+        ) : (
+          <>
+            {/* Mobile card view */}
+            <div className="space-y-3 p-3 sm:hidden">
+              {categories.map((c) => (
+                <div key={c.id} className="rounded-xl border border-gray-100 bg-slate-50 p-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-slate-200">
+                      <FolderIcon className="h-3.5 w-3.5 text-slate-500" />
+                    </div>
+                    <span className="font-medium text-sm text-slate-900">{c.name}</span>
+                  </div>
+                  <div className="mt-2 text-xs text-slate-500">
+                    {c.defaultExecutor ? (
+                      <div className="flex items-center gap-1.5">
+                        <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-[10px] font-semibold text-blue-700">
+                          {getInitials(c.defaultExecutor.fullName)}
                         </div>
-                        <span className="font-medium text-slate-900">{c.name}</span>
+                        <span>{c.defaultExecutor.fullName}</span>
                       </div>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      {c.defaultExecutor ? (
-                        <div className="flex items-center gap-2">
-                          <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
-                            {getInitials(c.defaultExecutor.fullName)}
-                          </div>
-                          <span className="text-slate-600">{c.defaultExecutor.fullName}</span>
-                        </div>
-                      ) : (
-                        <span className="text-slate-400 text-xs">Не назначен</span>
-                      )}
-                    </td>
+                    ) : (
+                      <span className="text-slate-400">Исполнитель не назначен</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop table view */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100 bg-slate-50/50">
+                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Название</th>
+                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Исполнитель по умолчанию</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {categories.map((c) => (
+                    <tr key={c.id} className="transition-colors hover:bg-slate-50/50">
+                      <td className="px-5 py-3.5">
+                        <div className="flex items-center gap-2.5">
+                          <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100">
+                            <FolderIcon className="h-3.5 w-3.5 text-slate-500" />
+                          </div>
+                          <span className="font-medium text-slate-900">{c.name}</span>
+                        </div>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        {c.defaultExecutor ? (
+                          <div className="flex items-center gap-2">
+                            <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">
+                              {getInitials(c.defaultExecutor.fullName)}
+                            </div>
+                            <span className="text-slate-600">{c.defaultExecutor.fullName}</span>
+                          </div>
+                        ) : (
+                          <span className="text-slate-400 text-xs">Не назначен</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Form */}
       <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div className="border-b border-gray-100 px-5 py-4">
+        <div className="border-b border-gray-100 px-4 py-3 sm:px-5 sm:py-4">
           <h2 className="text-sm font-semibold text-slate-900">Новая категория</h2>
           <p className="mt-0.5 text-xs text-slate-400">Добавьте категорию заявок</p>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4 p-5">
+        <form onSubmit={handleSubmit} className="space-y-4 p-4 sm:p-5">
           {error && <ErrorAlert message={error} />}
           {success && <SuccessAlert message="Категория создана" />}
           <Field label="Название категории">
@@ -699,62 +817,85 @@ function UsersPanel({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
       {/* Table */}
       <div className="lg:col-span-2 rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div className="border-b border-gray-100 px-5 py-4">
+        <div className="border-b border-gray-100 px-4 py-3 sm:px-5 sm:py-4">
           <h2 className="text-sm font-semibold text-slate-900">Пользователи системы</h2>
           <p className="mt-0.5 text-xs text-slate-400">{userDirectory.length} пользователей</p>
         </div>
-        <div className="overflow-x-auto">
-          {userDirectory.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-14">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
-                <UsersIcon className="h-5 w-5 text-slate-400" />
-              </div>
-              <p className="mt-3 text-sm font-medium text-slate-600">Нет пользователей</p>
+
+        {userDirectory.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-14">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
+              <UsersIcon className="h-5 w-5 text-slate-400" />
             </div>
-          ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-gray-100 bg-slate-50/50">
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Пользователь</th>
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Логин</th>
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Роль</th>
-                  <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Зарегистрирован</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {userDirectory.map((u) => (
-                  <tr key={u.id} className="transition-colors hover:bg-slate-50/50">
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-2.5">
-                        <Avatar name={u.fullName} size="md" />
-                        <span className="font-medium text-slate-900">{u.fullName}</span>
-                      </div>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <span className="font-mono text-xs text-slate-500">{u.login}</span>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <RoleBadge role={u.role} />
-                    </td>
-                    <td className="px-5 py-3.5 text-xs text-slate-400">{formatDate(u.createdAt)}</td>
+            <p className="mt-3 text-sm font-medium text-slate-600">Нет пользователей</p>
+          </div>
+        ) : (
+          <>
+            {/* Mobile card view */}
+            <div className="space-y-3 p-3 sm:hidden">
+              {userDirectory.map((u) => (
+                <div key={u.id} className="rounded-xl border border-gray-100 bg-slate-50 p-3">
+                  <div className="flex items-center gap-2.5">
+                    <Avatar name={u.fullName} size="md" />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium text-sm text-slate-900 truncate">{u.fullName}</p>
+                      <p className="font-mono text-xs text-slate-400 truncate">{u.login}</p>
+                    </div>
+                    <RoleBadge role={u.role} />
+                  </div>
+                  <div className="mt-2 text-xs text-slate-400 pl-[46px]">
+                    {formatDate(u.createdAt)}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop table view */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-100 bg-slate-50/50">
+                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Пользователь</th>
+                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Логин</th>
+                    <th className="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Роль</th>
+                    <th className="hidden md:table-cell px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Зарегистрирован</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {userDirectory.map((u) => (
+                    <tr key={u.id} className="transition-colors hover:bg-slate-50/50">
+                      <td className="px-5 py-3.5">
+                        <div className="flex items-center gap-2.5">
+                          <Avatar name={u.fullName} size="md" />
+                          <span className="font-medium text-slate-900">{u.fullName}</span>
+                        </div>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <span className="font-mono text-xs text-slate-500">{u.login}</span>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <RoleBadge role={u.role} />
+                      </td>
+                      <td className="hidden md:table-cell px-5 py-3.5 text-xs text-slate-400">{formatDate(u.createdAt)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Form */}
       <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div className="border-b border-gray-100 px-5 py-4">
+        <div className="border-b border-gray-100 px-4 py-3 sm:px-5 sm:py-4">
           <h2 className="text-sm font-semibold text-slate-900">Новый пользователь</h2>
           <p className="mt-0.5 text-xs text-slate-400">Добавьте пользователя в систему</p>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4 p-5">
+        <form onSubmit={handleSubmit} className="space-y-4 p-4 sm:p-5">
           {error && <ErrorAlert message={error} />}
           {success && <SuccessAlert message="Пользователь создан" />}
           <Field label="ФИО">
@@ -801,12 +942,16 @@ function Sidebar({
   onViewChange,
   onLogout,
   loggingOut,
+  mobileOpen,
+  onMobileClose,
 }: {
   user: DashboardProps["user"];
   view: View;
   onViewChange: (v: View) => void;
   onLogout: () => void;
   loggingOut: boolean;
+  mobileOpen: boolean;
+  onMobileClose: () => void;
 }) {
   const navItems: { id: View; label: string; icon: React.ReactNode; roles: string[] }[] = [
     { id: "tickets" as View, label: "Заявки", icon: <TicketIcon />, roles: ["client", "executor", "admin"] },
@@ -814,17 +959,36 @@ function Sidebar({
     { id: "users" as View, label: "Пользователи", icon: <UsersIcon />, roles: ["admin"] },
   ].filter((item) => item.roles.includes(user.role));
 
-  return (
-    <aside className="flex w-[230px] flex-shrink-0 flex-col border-r border-gray-200 bg-white">
+  // Lock body scroll when mobile sidebar is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }
+  }, [mobileOpen]);
+
+  const sidebarContent = (
+    <>
       {/* Logo */}
-      <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-[14px]">
-        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900">
-          <TicketIcon className="h-4 w-4 text-white" />
+      <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-[14px]">
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900">
+            <TicketIcon className="h-4 w-4 text-white" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-slate-900">Ticket Router</p>
+            <p className="text-[11px] text-slate-400">Система заявок</p>
+          </div>
         </div>
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-900">Ticket Router</p>
-          <p className="text-[11px] text-slate-400">Система заявок</p>
-        </div>
+        {/* Close button for mobile */}
+        <button
+          onClick={onMobileClose}
+          className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 md:hidden"
+        >
+          <XIcon className="h-5 w-5" />
+        </button>
       </div>
 
       {/* Nav */}
@@ -836,7 +1000,10 @@ function Sidebar({
             return (
               <button
                 key={item.id}
-                onClick={() => onViewChange(item.id)}
+                onClick={() => {
+                  onViewChange(item.id);
+                  onMobileClose();
+                }}
                 className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   active
                     ? "bg-slate-900 text-white"
@@ -871,7 +1038,26 @@ function Sidebar({
           {loggingOut ? "Выход..." : "Выйти"}
         </button>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <aside className="hidden md:flex w-[230px] flex-shrink-0 flex-col border-r border-gray-200 bg-white">
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile sidebar overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 md:hidden">
+          <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" onClick={onMobileClose} />
+          <aside className="relative flex h-full w-[280px] max-w-[85vw] flex-col bg-white shadow-2xl animate-in slide-in-from-left duration-200">
+            {sidebarContent}
+          </aside>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -887,6 +1073,7 @@ export function Dashboard({
   const router = useRouter();
   const [view, setView] = useState<View>("tickets");
   const [loggingOut, startLogout] = useTransition();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   function handleLogout() {
     startLogout(async () => {
@@ -909,21 +1096,32 @@ export function Dashboard({
         onViewChange={setView}
         onLogout={handleLogout}
         loggingOut={loggingOut}
+        mobileOpen={sidebarOpen}
+        onMobileClose={() => setSidebarOpen(false)}
       />
 
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Header */}
-        <header className="flex h-14 flex-shrink-0 items-center justify-between border-b border-gray-200 bg-white px-6">
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-slate-400">Дашборд</span>
-            <span className="text-slate-300">/</span>
-            <span className="font-medium text-slate-900">{viewTitles[view]}</span>
+        <header className="flex h-14 flex-shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 md:hidden"
+            >
+              <MenuIcon />
+            </button>
+            <div className="flex items-center gap-2 text-sm">
+              <span className="hidden sm:inline text-slate-400">Дашборд</span>
+              <span className="hidden sm:inline text-slate-300">/</span>
+              <span className="font-medium text-slate-900">{viewTitles[view]}</span>
+            </div>
           </div>
           <RoleBadge role={user.role} />
         </header>
 
         {/* Main content */}
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6">
           {view === "tickets" && (
             <TicketsPanel
               tickets={tickets}

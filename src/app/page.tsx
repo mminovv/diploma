@@ -86,20 +86,20 @@ export default async function Home() {
         </div>
       </nav>
 
-      <main className="mx-auto max-w-6xl px-4 pb-24 pt-16 md:px-8">
+      <main className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:pb-24 sm:pt-16 md:px-8">
         {/* Hero */}
-        <div className="grid gap-12 md:grid-cols-2 md:items-center">
+        <div className="grid gap-8 sm:gap-12 md:grid-cols-2 md:items-center">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 shadow-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span className="text-xs font-medium text-slate-600">Система активна</span>
             </div>
 
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
+            <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
               Маршрутизация заявок с автоназначением
             </h1>
 
-            <p className="text-lg leading-relaxed text-slate-500">
+            <p className="text-base leading-relaxed text-slate-500 sm:text-lg">
               Клиенты создают обращения — система сразу определяет исполнителя по категории. Без очередей, без ручного распределения.
             </p>
 
@@ -177,26 +177,26 @@ export default async function Home() {
         </div>
 
         {/* Stats */}
-        <div className="mt-16 grid grid-cols-3 gap-4">
+        <div className="mt-10 grid grid-cols-1 gap-3 sm:mt-16 sm:grid-cols-3 sm:gap-4">
           {[
             { label: "Заявок в системе", value: ticketCount },
             { label: "Категорий", value: categoryCount },
             { label: "Пользователей", value: userCount },
           ].map((s) => (
-            <div key={s.label} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm text-center">
-              <p className="text-3xl font-bold tracking-tight text-slate-900">{s.value}</p>
+            <div key={s.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm text-center sm:p-5">
+              <p className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{s.value}</p>
               <p className="mt-1 text-xs font-medium text-slate-400">{s.label}</p>
             </div>
           ))}
         </div>
 
         {/* How it works */}
-        <div className="mt-20">
+        <div className="mt-12 sm:mt-20">
           <div className="mb-8 text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">Как работает</p>
-            <h2 className="mt-2 text-2xl font-bold text-slate-900">Три шага — от заявки до решения</h2>
+            <h2 className="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">Три шага — от заявки до решения</h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 md:grid-cols-3">
             {[
               {
                 step: "01",
@@ -247,12 +247,12 @@ export default async function Home() {
         </div>
 
         {/* Roles */}
-        <div className="mt-16">
+        <div className="mt-12 sm:mt-16">
           <div className="mb-8 text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">Роли пользователей</p>
-            <h2 className="mt-2 text-2xl font-bold text-slate-900">Каждый видит своё</h2>
+            <h2 className="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">Каждый видит своё</h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 md:grid-cols-3">
             {[
               {
                 role: "Клиент",
@@ -300,19 +300,19 @@ export default async function Home() {
         </div>
 
         {/* CTA */}
-        <div className="mt-16 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm text-center">
-          <h2 className="text-xl font-bold text-slate-900">Готовы начать?</h2>
+        <div className="mt-12 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm text-center sm:mt-16 sm:p-8">
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Готовы начать?</h2>
           <p className="mt-2 text-sm text-slate-500">Войдите в систему или просмотрите данные демо-аккаунтов</p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-6 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-6 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-50"
             >
               Войти в систему
             </Link>
             <Link
               href="/demo"
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-6 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 px-6 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               Данные для входа
             </Link>
@@ -322,7 +322,7 @@ export default async function Home() {
 
       {/* Footer */}
       <footer className="border-t border-gray-200 bg-white">
-        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 md:px-8">
+        <div className="mx-auto flex min-h-[48px] max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 md:px-8">
           <div className="flex items-center gap-2">
             <div className="flex h-5 w-5 items-center justify-center rounded bg-slate-900">
               <svg className="h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">

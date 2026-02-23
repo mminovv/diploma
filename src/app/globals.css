@@ -18,3 +18,50 @@ body {
 a {
   color: inherit;
 }
+
+/* Mobile sidebar slide-in animation */
+@keyframes slide-in-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: slide-in-from-left 0.2s ease-out;
+}
+
+.slide-in-from-left {
+  animation-name: slide-in-from-left;
+}
+
+/* Mobile overlay fade */
+[data-sidebar-overlay] {
+  animation: fade-in 0.15s ease-out;
+}
+
+/* Prevent content shift on mobile when sidebar is open */
+@media (max-width: 767px) {
+  body.sidebar-open {
+    overflow: hidden;
+  }
+}
+
+/* Smooth line-clamp for mobile ticket cards */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
